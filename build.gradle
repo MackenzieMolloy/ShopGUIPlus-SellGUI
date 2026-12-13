@@ -8,10 +8,10 @@ version '1.1.8'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(8)
     }
 
-    sourceCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = sourceCompatibility
 }
 
@@ -28,7 +28,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly "org.spigotmc:spigot-api:1.21.8-R0.1-SNAPSHOT"
+    compileOnly "org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT"
     compileOnly 'com.github.brcdev-minecraft:shopgui-api:3.0.0'
     implementation "dev.triumphteam:triumph-gui:3.1.13"
     implementation 'org.bstats:bstats-bukkit:3.1.0'

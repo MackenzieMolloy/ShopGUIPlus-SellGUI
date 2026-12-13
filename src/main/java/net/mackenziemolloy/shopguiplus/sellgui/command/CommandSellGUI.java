@@ -108,11 +108,16 @@ public final class CommandSellGUI implements TabExecutor {
         }
 
         String sub = args[0].toLowerCase(Locale.US);
-        return switch (sub) {
-            case "rl", "reload" -> commandReload(sender);
-            case "debug", "dump" -> commandDebug(sender);
-            default -> false;
-        };
+        switch (sub) {
+            case "rl":
+            case "reload":
+                return commandReload(sender);
+            case "debug":
+            case "dump":
+                return commandDebug(sender);
+            default:
+                return false;
+        }
     }
 
     private boolean commandReload(CommandSender sender) {
@@ -132,8 +137,8 @@ public final class CommandSellGUI implements TabExecutor {
             else if (this.plugin.fileLogger == null) this.plugin.initLogger();
 
             sendMessage(sender, "reloaded_config");
-            if (sender instanceof Player player) {
-                PlayerHandler.playSound(player, "success");
+            if (sender instanceof Player) {
+                PlayerHandler.playSound((Player) sender, "success");
             }
         });
         return true;
@@ -179,8 +184,8 @@ public final class CommandSellGUI implements TabExecutor {
             Bukkit.getConsoleSender().sendMessage(message);
             if (sender instanceof Player) sender.sendMessage(message);
 
-            if (sender instanceof Player player) {
-                PlayerHandler.playSound(player, "success");
+            if (sender instanceof Player) {
+                PlayerHandler.playSound((Player) sender, "success");
             }
         } catch (IOException ex) {
             sender.sendMessage(ChatColor.RED + "An error occurred, please check the console:");
@@ -191,11 +196,12 @@ public final class CommandSellGUI implements TabExecutor {
     }
 
     private boolean commandBase(CommandSender sender) {
-        if (!(sender instanceof Player player)) {
+        if (!(sender instanceof Player)) {
             sender.sendMessage(ChatColor.RED + "Only players can execute this command.");
             return true;
         }
 
+        Player player = (Player) sender;
         if (!player.hasPermission("sellgui.use")) {
             sendMessage(player, "no_permission");
             return true;
@@ -454,8 +460,6 @@ public final class CommandSellGUI implements TabExecutor {
         List<String> receiptList = new LinkedList<>();
         List<String> itemList = new LinkedList<>();
 
-        boolean isItemNameMethodAvailable = hasMethod(ItemMeta.class, "getItemName");
-
         if (configuration.getInt("options.receipt_type", 0) == 1
                 || configuration.getString("messages.items_sold", "").contains("{list}")) {
             for (Entry<ItemStack, Map<Short, Integer>> entry : soldMap2.entrySet()) {
@@ -483,8 +487,6 @@ public final class CommandSellGUI implements TabExecutor {
                         if (itemMeta.hasDisplayName() && !itemMeta.getDisplayName().isEmpty())
                             itemNameFormatted = itemMeta.getDisplayName();
 
-                        if (isItemNameMethodAvailable && !itemMeta.getItemName().isEmpty())
-                            itemNameFormatted = itemMeta.getItemName();
                     }
 
                     if (minorVersion <= 12 && !configuration.getBoolean("options.show_item_damage", false)) {
@@ -589,7 +591,8 @@ public final class CommandSellGUI implements TabExecutor {
             return;
         }
 
-        if (sender instanceof Player player) {
+        if (sender instanceof Player) {
+            Player player = (Player) sender;
             BaseComponent[] components = TextComponent.fromLegacyText(message);
             player.spigot().sendMessage(components);
         } else {
